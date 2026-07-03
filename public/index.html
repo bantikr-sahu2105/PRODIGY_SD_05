@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stackroom &mdash; Book Scraping Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background: layered gradient + glow blobs -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="glow glow--amber"></div>
+    <div class="glow glow--plum"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- ============================= HEADER ============================= -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand__mark">§</span>
+        <div class="brand__text">
+          <h1>Stackroom</h1>
+          <p>Live catalogue scraper &middot; books.toscrape.com</p>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button id="themeToggle" class="icon-btn" type="button" title="Toggle theme" aria-label="Toggle light and dark theme">
+          <span class="icon-sun">☀</span>
+          <span class="icon-moon">☾</span>
+        </button>
+        <button id="refreshBtn" class="btn btn--ghost" type="button">
+          <span class="btn__icon">↻</span> Refresh cache
+        </button>
+        <button id="scrapeBtn" class="btn btn--primary" type="button">
+          <span class="btn__icon">⇣</span> Run scrape
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================= STATS ============================= -->
+    <section class="stats" aria-label="Catalogue statistics">
+      <div class="stat-card">
+        <span class="stat-card__label">Total Products</span>
+        <span class="stat-card__value" id="statTotal">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Average Price</span>
+        <span class="stat-card__value" id="statAvgPrice">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Highest Price</span>
+        <span class="stat-card__value" id="statHighPrice">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Lowest Price</span>
+        <span class="stat-card__value" id="statLowPrice">&mdash;</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Average Rating</span>
+        <span class="stat-card__value" id="statAvgRating">&mdash;</span>
+      </div>
+    </section>
+
+    <!-- ============================= TOOLBAR ============================= -->
+    <section class="toolbar">
+      <div class="search-field">
+        <span class="search-field__icon">⌕</span>
+        <input type="search" id="searchInput" placeholder="Search by title&hellip;" aria-label="Search products by name" />
+      </div>
+
+      <div class="toolbar__filters">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+
+        <select id="ratingFilter" aria-label="Filter by rating">
+          <option value="">All ratings</option>
+          <option value="5">★★★★★ 5</option>
+          <option value="4">★★★★ 4</option>
+          <option value="3">★★★ 3</option>
+          <option value="2">★★ 2</option>
+          <option value="1">★ 1</option>
+        </select>
+
+        <select id="availabilityFilter" aria-label="Filter by availability">
+          <option value="">Any availability</option>
+          <option value="In Stock">In Stock</option>
+          <option value="Out of Stock">Out of Stock</option>
+        </select>
+
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="default">Sort: default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating-desc">Rating: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+        </select>
+      </div>
+
+      <div class="toolbar__export">
+        <button id="exportCsvBtn" class="btn btn--outline" type="button">Export CSV</button>
+        <button id="exportJsonBtn" class="btn btn--outline" type="button">Export JSON</button>
+      </div>
+    </section>
+
+    <p class="result-meta" id="resultMeta">No data loaded yet.</p>
+
+    <!-- ============================= GRID ============================= -->
+    <main>
+      <div id="loadingState" class="loading-state" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loadingMessage">Scraping books.toscrape.com&hellip;</p>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <span class="empty-state__glyph">📕</span>
+        <h3>The shelf is empty</h3>
+        <p>Run a scrape to pull fresh titles from the catalogue, or adjust your filters.</p>
+        <button id="emptyScrapeBtn" class="btn btn--primary" type="button">Run scrape now</button>
+      </div>
+
+      <div id="productGrid" class="product-grid" hidden></div>
+
+      <button id="loadMoreBtn" class="btn btn--outline load-more" type="button" hidden>Load more titles</button>
+    </main>
+
+    <footer class="app-footer">
+      <p>Built for educational scraping practice against a public sandbox site. Requests are paced and bounded to be a good citizen.</p>
+    </footer>
+  </div>
+
+  <!-- Toast notification container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
